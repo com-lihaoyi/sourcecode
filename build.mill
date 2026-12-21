@@ -54,6 +54,11 @@ trait SourcecodeMainModule extends CrossScalaModule with PlatformScalaModule {
       mvn"org.scala-lang:scala-compiler:${crossScalaVersion}"
     )
     else Seq.empty[Dep]
+
+  // Allow Scala 3 syntax such as `?` wildcards in Scala 2
+  def scalacOptions =
+    if (crossScalaVersion.startsWith("2")) super.scalacOptions() ++ Seq("-Xsource:3")
+    else super.scalacOptions()
 }
 
 object sourcecode extends Module {

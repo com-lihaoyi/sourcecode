@@ -206,7 +206,7 @@ object Macros {
   def argsImpl(c: Compat.Context): c.Expr[Args] = {
     import c.universe._
     val param = Compat.enclosingParamList(c)
-    val texts = param.map(_.map(p => c.Expr[Text[_]](q"""sourcecode.Text($p, ${p.name.toString})""")))
+    val texts = param.map(_.map(p => c.Expr[Text[?]](q"""sourcecode.Text($p, ${p.name.toString})""")))
     val textSeqs = texts.map(s => c.Expr(q"""Seq(..$s)"""))
     c.Expr[Args](q"""Seq(..$textSeqs)""")
   }
