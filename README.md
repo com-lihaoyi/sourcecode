@@ -372,8 +372,8 @@ object EnumExample {
 ```
 
 This is very handy, and this functionality is used in a number of libraries
-such as [FastParse](http://lihaoyi.github.io/fastparse/) and
-[Scalatags](http://lihaoyi.github.io/scalatags/#CSSStylesheets) to provide
+such as [FastParse](https://com-lihaoyi.github.io/fastparse/) and
+[Scalatags](https://com-lihaoyi.github.io/scalatags/#CSSStylesheets) to provide
 a boilerplate-free experience while still providing good debuggability
 and convenience.
 
