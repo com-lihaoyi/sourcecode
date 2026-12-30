@@ -642,6 +642,25 @@ def P[T](p: => Parser[T])(implicit name: sourcecode.Name): Parser[T] =
 And forwards the name on to the actual `Rule` object, which can make use of it
 in its `.toString` method.
 
+Contributing
+============
+
+From the repository root, run the JVM tests for all configured Scala versions.
+
+```sh
+./mill -i 'sourcecode.jvm[__].test.run'
+```
+
+For a single version, replace `__` with a version from `scalaVersions` in
+[`build.mill`](build.mill), for example `./mill -i 'sourcecode.jvm[2.13.8].test.run'`.
+
+The tests use plain Scala assertions. Mill's `test.run` starts
+[`sourcecode.Main`](sourcecode/test/src/sourcecode/Main.scala), which calls
+[`Tests.run()`](sourcecode/test/src/sourcecode/Tests.scala). To add a regression
+test, put an `assert` in a new method in
+[`Regressions.scala`](sourcecode/test/src/sourcecode/Regressions.scala) and call
+it from `Regressions.main()`. If an assertion fails, Mill exits with a nonzero status.
+
 Version History
 ===============
 
